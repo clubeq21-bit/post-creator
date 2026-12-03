@@ -1,0 +1,41 @@
+src=open('index.html',encoding='utf-8').read()
+R=[('lang="pt-BR"','lang="en"'),
+('>digitando…<','>typing…<'),
+('>Tem horário na sexta?</div>\n  <div class="abs anim" style="left:120px','>Any opening on Friday?</div>\n  <div class="abs anim" style="left:120px'),
+('14:52 <span style="font-size:34px;font-weight:500;color:var(--muted)">enquanto você atende','2:52 PM <span style="font-size:34px;font-weight:500;color:var(--muted)">while you’re with a client'),
+('>Oi<span','>Hi<span'),
+('>Eu sou</div>','>I’m the AI</div>'),('>a secretária</div>','>secretary for</div>'),('>da sua empresa<span','>your business<span'),
+('>Eu respondo<','>I answer<'),('>seu cliente<','>your customers<'),('>No WhatsApp, enquanto você atende<','>On WhatsApp, while you’re with a client<'),
+('>Quanto é o corte?<','>How much is a haircut?<'),('>07:12 <','>7:12 AM <'),
+('>Vocês abrem sábado?<','>Are you open Saturday?<'),('>13:30 <','>1:30 PM <'),
+('<div class="bubble tail">Tem horário na sexta?<','<div class="bubble tail">Any opening on Friday?<'),('>22:47 <','>10:47 PM <'),
+('>Fora do expediente<','>After hours<'),
+('>Eu marco<','>I book<'),('>o horário<','>the appointment<'),('>Consulto a agenda e confirmo antes<','>I check the calendar and confirm first<'),
+('class="wa-name">Secretária de IA<','class="wa-name">AI Secretary<'),('<div class="avatar">S</div>','<div class="avatar">AI</div>'),
+('>Quero fazer a barba na sexta.<','>I’d like a beard trim on Friday.<'),
+('Secretária de IA</span>Prefere de manhã ou à tarde?','AI Secretary</span>Do you prefer morning or afternoon?'),
+('>À tarde.<','>Afternoon.<'),
+('Secretária de IA</span>Tenho 17h40 e 19h, com profissionais diferentes. Qual horário fica melhor?','AI Secretary</span>I have 5:40 pm and 7 pm with different professionals. Which works better?'),
+('>Às 19h.<','>7 pm.<'),
+('Secretária de IA</span>Posso confirmar a barba na sexta às 19h?','AI Secretary</span>Can I confirm your beard trim for Friday at 7 pm?'),
+('>Pode.<','>Yes.<'),
+('Secretária de IA</span>Pronto, seu horário está marcado! ✅','AI Secretary</span>You’re booked! ✅'),
+('letter-spacing:.08em">Agenda<','letter-spacing:.08em">Calendar<'),('>Sexta · 19:00<','>Friday · 7:00 PM<'),('margin-top:4px">Barba<','margin-top:4px">Beard trim<'),
+('Agendamento registrado','Appointment recorded'),('>Demonstração ilustrativa<','>Illustrative demonstration<'),
+('>Eu chamo<','>I bring in<'),('>a sua equipe<','>your team<'),('>Quando o pedido precisa de uma pessoa<','>When a request needs a person<'),
+('>remarcar?<','>reschedule?<'),('>encaixe?<','>fit me in?<'),('>falar com alguém?<','>talk to someone?<'),
+('font-size:30px">S</div>','font-size:24px">AI</div>'),
+('>Resumo para a equipe<','>Summary for the team<'),('>Secretária de IA · agora<','>AI Secretary · now<'),
+('>Cliente:</span>','>Customer:</span>'),('>Pedido:</span> encaixe no sábado de manhã','>Request:</span> fit-in on Saturday morning'),
+('>Situação:</span> aguardando a equipe','>Status:</span> waiting for the team'),
+('>A secretária pausa nesta conversa<','>The secretary pauses this conversation<'),
+('>A secretária cuida</div>','>Your AI secretary</div>'),('>dos agendamentos<span','>handles bookings<span'),
+('>Você cuida</div>','>You focus on</div>'),('>do cliente<span','>the customer<span'),
+('>Secretária de IA<br>no WhatsApp<','>AI Secretary<br>on WhatsApp<'),('>Para negócios com hora marcada<','>For appointment-based businesses<'),
+('>Quero avaliar meu atendimento<','>Assess my customer service<'),
+]
+s=src
+for a,b in R:
+    c=s.count(a); assert c>=1,(a,c); s=s.replace(a,b)
+open('index-en.html','w',encoding='utf-8').write(s)
+import re; left=[m for m in re.findall(r'>([^<>{}]+)<',s) if re.search(r'[ãçéêáíóõúâ]',m)]; print('PT left:',left)
