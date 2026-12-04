@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{--bg:#fff;--surface:#f5f5f7;--raised:#eeeef0;--text:#1d1d1f;--muted:#646469;--border:#dedee2;--dark:#171719;--link:#0066cc;--accent:#25D366}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Inter",-apple-system,Helvetica,Arial,sans-serif;color:var(--text);background:#ccc;-webkit-font-smoothing:antialiased}
+  .disp{font-family:"Inter Display","Inter",sans-serif}
+
+  /* ---------- assets (fundo transparente) ---------- */
+  .asset{display:inline-flex;align-items:center;background:transparent}
+  .brand{gap:34px;padding:40px}
+  .brand .t{font-weight:650;font-size:92px;letter-spacing:3.4px;line-height:1.05;white-space:nowrap}
+  .brand .t small{display:block;font-weight:400;font-size:52px;letter-spacing:26px;margin-top:14px;color:var(--muted)}
+  .brand.light .t{color:#fff}.brand.light .t small{color:rgba(255,255,255,.7)}
+  .stack{flex-direction:column;padding:40px}
+  .stack .t{text-align:center}
+
+  /* ---------- páginas do guia (1600x1000) ---------- */
+  .page{width:1600px;height:1000px;position:relative;overflow:hidden;background:#fff;padding:90px 110px;page-break-after:always}
+  .page.dark{background:radial-gradient(120% 90% at 50% 40%,#232327 0%,#121214 70%);color:#fff}
+  .eyebrow{font-size:20px;font-weight:600;color:var(--muted);letter-spacing:.3px;text-transform:uppercase}
+  .dark .eyebrow{color:rgba(255,255,255,.55)}
+  h1{font-family:"Inter Display","Inter";font-size:96px;font-weight:650;letter-spacing:-3.5px;line-height:1.05;margin-top:18px}
+  h2{font-family:"Inter Display","Inter";font-size:64px;font-weight:650;letter-spacing:-2px;line-height:1.07;margin-top:14px}
+  p.lead{font-size:26px;line-height:1.5;color:var(--muted);max-width:900px;margin-top:22px}
+  .foot{position:absolute;left:110px;right:110px;bottom:56px;display:flex;justify-content:space-between;font-size:18px;color:var(--muted)}
+  .dark .foot{color:rgba(255,255,255,.45)}
+  .grid{display:grid;gap:28px;margin-top:56px}
+  .tile{border-radius:28px;background:var(--surface);display:flex;align-items:center;justify-content:center;position:relative}
+  .tile .cap{position:absolute;left:28px;bottom:22px;font-size:17px;color:var(--muted)}
+  .tile.d{background:#1d1d1f}.tile.d .cap{color:rgba(255,255,255,.5)}
+  .sw{border-radius:24px;overflow:hidden;border:1px solid var(--border);background:#fff}
+  .sw .c{height:110px}
+  .sw .i{padding:14px 20px}
+  .sw .n{font-size:22px;font-weight:650}
+  .sw .h{font-size:19px;color:var(--muted);margin-top:4px;font-family:ui-monospace,Menlo,monospace}
+  .sw .u{font-size:16px;color:var(--muted);margin-top:8px;line-height:1.35}
+  .tag{display:inline-block;font-size:15px;font-weight:600;padding:5px 12px;border-radius:999px;background:#eef8f1;color:#1f7a45;margin-top:10px}
+  .btn{display:inline-flex;align-items:center;gap:14px;border-radius:999px;padding:22px 40px;font-size:26px;font-weight:600}
+  .btn.p{background:#1d1d1f;color:#fff}.btn.o{border:2px solid var(--border);color:var(--text)}.btn.w{background:#fff;color:#1d1d1f}
+  .card{background:#fff;border-radius:28px;padding:34px 38px;box-shadow:0 20px 60px rgba(0,0,0,.08);border:1px solid #ededf0}
+  .rule{display:flex;gap:16px;align-items:flex-start;font-size:23px;line-height:1.45;margin-top:16px}
+  .rule b{display:inline-block;width:30px;height:30px;border-radius:50%;flex:none;margin-top:3px}
+</style>
+</head>
+<body>
+
+<!-- ======================= ASSETS ======================= -->
+<div id="assets">
+  <div class="asset" id="mark-dark" style="width:1024px;height:1024px;justify-content:center"><svg width="860" height="860" viewBox="0 0 40 40"><path d="M8 31V9h12a7 7 0 0 1 0 14H8m20-14v22" fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="asset" id="mark-light" style="width:1024px;height:1024px;justify-content:center"><svg width="860" height="860" viewBox="0 0 40 40"><path d="M8 31V9h12a7 7 0 0 1 0 14H8m20-14v22" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="asset" id="avatar" style="width:1024px;height:1024px;justify-content:center;background:#1d1d1f"><svg width="600" height="600" viewBox="0 0 40 40"><path d="M8 31V9h12a7 7 0 0 1 0 14H8m20-14v22" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="asset brand" id="logo-h-dark"><svg width="250" height="250" viewBox="0 0 40 40"><path d="M8 31V9h12a7 7 0 0 1 0 14H8m20-14v22" fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="t">PERFORMANCE &amp; IMPACT<small>SOLUTIONS</small></div></div>
+  <div class="asset brand light" id="logo-h-light"><svg width="250" height="250" viewBox="0 0 40 40"><path d="M8 31V9h12a7 7 0 0 1 0 14H8m20-14v22" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="t">PERFORMANCE &amp; IMPACT<small>SOLUTIONS</small></div></div>
+
+  <div class="asset brand stack" id="logo-v-dark"><svg width="300" height="300" viewBox="0 0 40 40"><path d="M8 31V9h12a7 7 0 0 1 0 14H8m20-14v22" fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="t">PERFORMANCE &amp; IMPACT<small>SOLUTIONS</small></div></div>
+  <div class="asset brand stack light" id="logo-v-light"><svg width="300" height="300" viewBox="0 0 40 40"><path d="M8 31V9h12a7 7 0 0 1 0 14H8m20-14v22" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="t">PERFORMANCE &amp; IMPACT<small>SOLUTIONS</small></div></div>
+
+  <div class="asset brand" id="wordmark-dark"><div class="t">PERFORMANCE &amp; IMPACT<small>SOLUTIONS</small></div></div>
+  <div class="asset brand light" id="wordmark-light"><div class="t">PERFORMANCE &amp; IMPACT<small>SOLUTIONS</small></div></div>
+
+  <!-- paleta (1080x1350, formato do carrossel) -->
+  <div id="paleta" style="width:1080px;height:1350px;background:#fff;padding:80px 76px;position:relative">
+    <div style="font-size:22px;font-weight:600;color:#646469;letter-spacing:.3px">PERFORMANCE &amp; IMPACT SOLUTIONS</div>
+    <div class="disp" style="font-size:84px;font-weight:650;letter-spacing:-3px;line-height:1.05;margin-top:14px">Paleta de cores</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px" id="pal-grid"></div>
+    <div style="position:absolute;left:76px;right:76px;bottom:60px;font-size:20px;color:#646469;line-height:1.45">Base do site: preto, branco e cinzas. O verde é o destaque usado nos vídeos, com moderação (pontos finais, sublinhados, ícones).</div>
+  </div>
+</div>
+
+<!-- ======================= GUIA ======================= -->
+<div id="guide">
+
+<section class="page dark">
+  <div style="position:absolute;left:110px;top:90px;display:flex;align-items:center;gap:22px">
+    <svg width="64" height="64" viewBox="0 0 40 40"><path d="M8 31V9h12a7 7 0 0 1 0 14H8m20-14v22" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div style="font-weight:650;font-size:24px;letter-spacing:.9px;line-height:1.2">PERFORMANCE &amp; IMPACT<small style="display:block;font-weight:400;font-size:14px;letter-spacing:7px;margin-top:4px;opacity:.7">SOLUTIONS</small></div>
+  </div>
+  <div style="position:absolute;left:110px;top:380px">
+    <div class="eyebrow">Kit de marca · 2026</div>
+    <h1 style="font-size:150px;letter-spacing:-6px">Identidade<br>visual<span style="color:var(--accent)">.</span></h1>
+  </div>
+  <div class="foot"><span>Performance &amp; Impact Solutions LLC</span><span>performanceimpactsolutions.com</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">01 / Logo</div>
+  <h2>O símbolo e o nome.</h2>
+  <div class="grid" style="grid-template-columns:1.6fr 1fr 1fr;height:470px">
+    <div class="tile"><div style="display:flex;align-items:center;gap:26px"><svg width="100" height="100" viewBox="0 0 40 40"><path d="M8 31V9h12a7 7 0 0 1 0 14H8m20-14v22" fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="font-weight:650;font-size:34px;letter-spacing:1.3px;line-height:1.1;white-space:nowrap">PERFORMANCE &amp; IMPACT<small style="display:block;font-weight:400;font-size:20px;letter-spacing:10px;margin-top:8px;color:#646469">SOLUTIONS</small></div></div><span class="cap">Horizontal · versão principal</span></div>
+    <div class="tile d"><svg width="200" height="200" viewBox="0 0 40 40"><path d="M8 31V9h12a7 7 0 0 1 0 14H8m20-14v22" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cap">Símbolo · fundo escuro</span></div>
+    <div class="tile"><svg width="200" height="200" viewBox="0 0 40 40"><path d="M8 31V9h12a7 7 0 0 1 0 14H8m20-14v22" fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cap">Símbolo · fundo claro</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px">
+    <div class="rule"><b style="background:#1d1d1f"></b><span>Use o logo em grafite #1D1D1F sobre fundo claro, ou branco sobre fundo escuro. Não aplique outras cores, sombras nem efeitos.</span></div>
+    <div class="rule"><b style="background:#dedee2"></b><span>Deixe em volta um espaço livre igual à altura do símbolo. "SOLUTIONS" vai sempre menor, cinza e com letras bem espaçadas.</span></div>
+  </div>
+  <div class="foot"><span>Kit de marca · Performance &amp; Impact Solutions</span><span>02</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">02 / Cores</div>
+  <h2>Preto, branco e cinzas.<br><span style="color:var(--muted)">Um verde, com moderação.</span></h2>
+  <div class="grid" id="guide-pal" style="grid-template-columns:repeat(5,1fr);gap:20px;margin-top:36px"></div>
+  <div class="foot"><span>Kit de marca · Performance &amp; Impact Solutions</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">03 / Tipografia</div>
+  <h2>Fonte de sistema da Apple.<br><span style="color:var(--muted)">Inter como alternativa livre.</span></h2>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:70px;margin-top:50px">
+    <div>
+      <div class="eyebrow" style="font-size:16px">Título · Inter Display, peso 650, espaçamento −0,04em</div>
+      <div class="disp" style="font-size:92px;font-weight:650;letter-spacing:-3.5px;line-height:1.05;margin-top:12px">Tudo o que a sua empresa sabe.</div>
+      <div class="eyebrow" style="font-size:16px;margin-top:40px">Texto · Inter, peso 400, cinza #646469</div>
+      <div style="font-size:26px;line-height:1.5;color:var(--muted);margin-top:10px">A secretária responde dúvidas, consulta os horários disponíveis e registra o agendamento depois que o cliente confirma.</div>
+    </div>
+    <div style="border-left:1px solid var(--border);padding-left:56px">
+      <div class="eyebrow" style="font-size:16px">Rótulo de seção · peso 600, maiúsculas</div>
+      <div style="font-size:22px;font-weight:600;color:var(--muted);margin-top:12px">01 / COMO ELA ORGANIZA</div>
+      <div class="eyebrow" style="font-size:16px;margin-top:40px">Pesos</div>
+      <div style="font-size:40px;line-height:1.5;margin-top:8px"><span style="font-weight:400">Regular 400</span><br><span style="font-weight:500">Medium 500</span><br><span style="font-weight:650">Semibold 650</span><br><span style="font-weight:800">Extrabold 800</span> <span style="font-size:20px;color:var(--muted)">só nos vídeos</span></div>
+      <div style="font-size:19px;color:var(--muted);margin-top:24px;line-height:1.45">No site: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial. Inter e Inter Display são gratuitas (Google Fonts).</div>
+    </div>
+  </div>
+  <div class="foot"><span>Kit de marca · Performance &amp; Impact Solutions</span><span>04</span></div>
+</section>
+
+<section class="page" style="background:var(--surface)">
+  <div class="eyebrow">04 / Elementos</div>
+  <h2>Botões, cartões e tom.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:50px">
+    <div>
+      <div style="display:flex;flex-direction:column;gap:22px;align-items:flex-start">
+        <span class="btn p">Quero avaliar meu atendimento ↗</span>
+        <span class="btn o">Veja como funciona ↓</span>
+      </div>
+      <div class="card" style="margin-top:40px">
+        <div style="font-size:18px;font-weight:600;color:var(--muted)">02 / NO DIA A DIA</div>
+        <div class="disp" style="font-size:44px;font-weight:650;letter-spacing:-1.4px;line-height:1.1;margin-top:10px">Você pergunta, ela encontra.</div>
+        <div style="font-size:21px;color:var(--muted);margin-top:12px;line-height:1.45">Cartão: fundo branco, borda #EDEDF0, cantos de 20 a 30px, sombra leve.</div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow" style="font-size:16px">Formas</div>
+      <div class="rule"><b style="background:#1d1d1f"></b><span>Botão principal em pílula preta, texto branco. Secundário em contorno cinza.</span></div>
+      <div class="rule"><b style="background:#dedee2"></b><span>Cantos arredondados de 20 a 30px; linhas finas de 1px; sombras difusas.</span></div>
+      <div class="eyebrow" style="font-size:16px;margin-top:40px">Tom dos textos</div>
+      <div class="rule"><b style="background:#25D366"></b><span>Frases curtas, em duas partes: "Menos gente perguntando. Mais gente resolvendo."</span></div>
+      <div class="rule"><b style="background:#25D366"></b><span>Sem promessas de números. Exemplos marcados como ilustrativos.</span></div>
+      <div class="rule"><b style="background:#25D366"></b><span>Chamadas em primeira pessoa: "Quero avaliar meu atendimento", "Quero o meu Tower".</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Kit de marca · Performance &amp; Impact Solutions</span><span>05</span></div>
+</section>
+
+<section class="page dark">
+  <div class="eyebrow">05 / Fundo escuro</div>
+  <h2>Usado nos vídeos e<br>nas peças de destaque.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px">
+    <div>
+      <div style="font-size:24px;opacity:.7">Eu respondo</div>
+      <div class="disp" style="font-size:96px;font-weight:700;letter-spacing:-3.5px;line-height:1">seu cliente<span style="color:var(--accent)">.</span></div>
+      <div style="font-size:24px;opacity:.6;margin-top:14px">No WhatsApp, enquanto você atende</div>
+      <span class="btn w" style="margin-top:46px">Quero o meu Tower</span>
+    </div>
+    <div style="font-size:23px;line-height:1.5;color:rgba(255,255,255,.75)">
+      <div class="rule"><b style="background:#232327;border:1px solid #444"></b><span>Fundo: degradê radial de #232327 (centro) para #121214 (bordas).</span></div>
+      <div class="rule"><b style="background:#25D366"></b><span>Verde #25D366 só no ponto final, em sublinhados e em ícones. Nunca em blocos grandes de texto.</span></div>
+      <div class="rule"><b style="background:#fff"></b><span>Título grande alinhado à esquerda, com uma linha pequena acima e uma descrição curta embaixo.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Kit de marca · Performance &amp; Impact Solutions</span><span>06</span></div>
+</section>
+</div>
+
+<script>
+const PAL=[
+ ['Grafite','#1D1D1F','Texto principal, botões e logo'],
+ ['Branco','#FFFFFF','Fundo principal'],
+ ['Cinza claro','#F5F5F7','Fundo de seção'],
+ ['Cinza cartão','#EEEEF0','Fundo de cartão e campo'],
+ ['Cinza médio','#646469','Texto secundário'],
+ ['Cinza texto','#6E6E73','Texto auxiliar'],
+ ['Borda','#DEDEE2','Linhas e divisórias'],
+ ['Escuro','#171719','Fundo escuro'],
+ ['Azul link','#0066CC','Somente links de texto'],
+ ['Verde destaque','#25D366','Destaque nos vídeos',true],
+];
+const sw=(n,h,u,x,big)=>`<div class="sw"><div class="c" style="background:${h};${big?'height:150px':''}"></div><div class="i"><div class="n">${n}</div><div class="h">${h}</div><div class="u">${u}</div>${x?'<span class="tag">Usado nos vídeos</span>':''}</div></div>`;
+document.getElementById('guide-pal').innerHTML=PAL.map(p=>sw(...p)).join('');
+document.getElementById('pal-grid').innerHTML=PAL.map(p=>`<div style="display:flex;gap:22px;align-items:center"><div style="width:120px;height:120px;border-radius:24px;background:${p[1]};border:1px solid #dedee2;flex:none"></div><div><div style="font-size:28px;font-weight:650">${p[0]}</div><div style="font-size:24px;color:#646469;font-family:ui-monospace,Menlo,monospace;margin-top:2px">${p[1]}</div><div style="font-size:19px;color:#646469;margin-top:4px">${p[2]}</div></div></div>`).join('');
+</script>
+</body>
+</html>
